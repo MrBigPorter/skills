@@ -1,6 +1,6 @@
 {
   "name": "porter-skills",
-  "description": "MrBigPorter 的 Solidity 开发 skills",
+  "description": "MrBigPorter 的开发 skills（Solidity 与项目全生命周期文档）",
   "owner": {
     "name": "MrBigPorter"
   },
@@ -9,6 +9,11 @@
       "name": "solidity-skills",
       "source": "./",
       "description": "Solidity 代码评审、debug、Gas 对比与优化、安全评审、测试评审、面试自测 skills"
+    },
+    {
+      "name": "project-docs-skills",
+      "source": "./go-project-docs",
+      "description": "项目全生命周期文档：文档地图、生产基线、发布规范、事故响应、例行维护、上手交接、ADR 与检查脚本"
     }
   ]
 }

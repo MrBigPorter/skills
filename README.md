@@ -1,8 +1,16 @@
 # skills
 
-Claude Code 插件仓库：把常用的 Solidity 开发 skills 独立出来，所有项目共用。
+Claude Code 插件仓库：把常用的开发 skills 独立出来，所有项目共用。
 
 ## 包含的 skills
+
+### project-docs-skills
+
+| skill | 用途 |
+|---|---|
+| `project-docs` | 按开发/部署/生产/运营/维护搭建或补齐项目文档骨架，附模板与链接检查脚本 |
+
+### solidity-skills
 
 | skill | 用途 |
 |---|---|
@@ -19,9 +27,23 @@ Claude Code 插件仓库：把常用的 Solidity 开发 skills 独立出来，�
 ```bash
 claude plugin marketplace add MrBigPorter/skills
 claude plugin install solidity-skills@porter-skills
+claude plugin install project-docs-skills@porter-skills
 ```
 
-装完在任意项目里用 `/solidity-skills:<skill名>` 调用，或直接用自然语言让 Claude 触发。
+装完在任意项目里用 `/<插件名>:<skill名>` 调用，或直接用自然语言让 Claude 触发。
+
+## 目录结构
+
+```text
+skills/                      # solidity-skills（根插件）
+└── skills/solidity-*/
+go-project-docs/             # project-docs-skills 插件目录
+└── skills/project-docs/
+    ├── SKILL.md
+    ├── templates/           # 生命周期文档模板
+    ├── scripts/             # check-docs.sh
+    └── references/          # 档位与覆盖清单
+```
 
 ## 本地开发
 
@@ -30,4 +52,4 @@ claude plugin validate .
 claude plugin list
 ```
 
-改了 skill 后，在会话里运行 `/reload-plugins` 生效；发版时升级 `.claude-plugin/plugin.json` 的 `version`。
+改了 skill 后，在会话里运行 `/reload-plugins` 生效；发版时升级对应插件目录下 `plugin.json` 的 `version`。
