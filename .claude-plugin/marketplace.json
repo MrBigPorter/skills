@@ -1,6 +1,6 @@
 {
   "name": "porter-skills",
-  "description": "MrBigPorter 的开发 skills（Solidity 与项目全生命周期文档）",
+  "description": "MrBigPorter 的开发 skills（Solidity、项目全生命周期文档与新功能开发流程）",
   "owner": {
     "name": "MrBigPorter"
   },
@@ -14,6 +14,11 @@
       "name": "project-docs-skills",
       "source": "./go-project-docs",
       "description": "项目全生命周期文档：文档地图、技术栈基线、事实来源校准、生产基线、发布规范、事故响应、例行维护、上手交接、ADR 与检查脚本"
+    },
+    {
+      "name": "feature-dev-skills",
+      "source": "./feature-dev",
+      "description": "新功能/新迭代开发流程：调研（技术栈现状卡）、契约（接口对齐点）、测试先行实现、评审、真实链路验证与复盘"
     }
   ]
 }

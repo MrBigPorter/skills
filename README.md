@@ -4,6 +4,12 @@ Claude Code 插件仓库：把常用的开发 skills 独立出来，所有项目
 
 ## 包含的 skills
 
+### feature-dev-skills
+
+| skill | 用途 |
+|---|---|
+| `new-feature-workflow` | 新功能/新迭代开发流程：定位 → 调研（强制技术栈现状卡）→ 契约（接口对齐点清单）→ 实现（测试先行，明确谁写代码）→ 评审 → 真实链路验证 → 复盘 |
+
 ### project-docs-skills
 
 | skill | 用途 |
@@ -28,6 +34,7 @@ Claude Code 插件仓库：把常用的开发 skills 独立出来，所有项目
 claude plugin marketplace add MrBigPorter/skills
 claude plugin install solidity-skills@porter-skills
 claude plugin install project-docs-skills@porter-skills
+claude plugin install feature-dev-skills@porter-skills
 ```
 
 装完在任意项目里用 `/<插件名>:<skill名>` 调用，或直接用自然语言让 Claude 触发。
@@ -43,6 +50,10 @@ go-project-docs/             # project-docs-skills 插件目录
     ├── templates/           # 生命周期文档与技术栈基线模板
     ├── scripts/             # check-docs.sh
     └── references/          # 档位、覆盖清单与事实来源映射
+feature-dev/                 # feature-dev-skills 插件目录
+└── skills/new-feature-workflow/
+    ├── SKILL.md
+    └── references/          # 跨项目坑位清单 pitfalls.md
 ```
 
 ## 本地开发
