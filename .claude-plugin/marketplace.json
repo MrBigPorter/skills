@@ -1,0 +1,14 @@
+{
+  "name": "porter-skills",
+  "description": "MrBigPorter 的 Solidity 开发 skills",
+  "owner": {
+    "name": "MrBigPorter"
+  },
+  "plugins": [
+    {
+      "name": "solidity-skills",
+      "source": "./",
+      "description": "Solidity 代码评审、debug、Gas 对比与优化、安全评审、测试评审、面试自测 skills"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "solidity-skills",
+  "description": "Solidity 代码评审、debug、Gas 对比与优化、安全评审、测试评审、面试自测 skills",
+  "version": "1.0.0",
+  "author": {
+    "name": "MrBigPorter"
+  }
+}
