@@ -8,7 +8,7 @@ Claude Code 插件仓库：把常用的开发 skills 独立出来，所有项目
 
 | skill | 用途 |
 |---|---|
-| `project-docs` | 按开发/部署/生产/运营/维护搭建或补齐项目文档骨架，附模板与链接检查脚本 |
+| `project-docs` | 按开发/部署/生产/运营/维护搭建或补齐项目文档骨架，按源码事实校准技术栈与运维文档，附模板、事实来源映射与链接检查脚本 |
 
 ### solidity-skills
 
@@ -40,9 +40,9 @@ skills/                      # solidity-skills（根插件）
 go-project-docs/             # project-docs-skills 插件目录
 └── skills/project-docs/
     ├── SKILL.md
-    ├── templates/           # 生命周期文档模板
+    ├── templates/           # 生命周期文档与技术栈基线模板
     ├── scripts/             # check-docs.sh
-    └── references/          # 档位与覆盖清单
+    └── references/          # 档位、覆盖清单与事实来源映射
 ```
 
 ## 本地开发

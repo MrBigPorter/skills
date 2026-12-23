@@ -13,7 +13,7 @@
     {
       "name": "project-docs-skills",
       "source": "./go-project-docs",
-      "description": "项目全生命周期文档：文档地图、生产基线、发布规范、事故响应、例行维护、上手交接、ADR 与检查脚本"
+      "description": "项目全生命周期文档：文档地图、技术栈基线、事实来源校准、生产基线、发布规范、事故响应、例行维护、上手交接、ADR 与检查脚本"
     }
   ]
 }
