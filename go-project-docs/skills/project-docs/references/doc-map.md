@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 最小 | 任何项目 | 根 `README.md` |
 | 2 可部署服务 | 上线、要发布 | + `docs/README.md`、`deploy/README.md`、`runbook.md`、`release.md`、`production.md`、`environment.md`、`testing.md`、`maintenance.md` |
-| 3 多组件 | 队列、worker、缓存、对象存储 | + `architecture.md`、`database.md`、各 `*-flow.md`、`observability.md`、`incident-response.md`、`ops-cheatsheet.md` |
+| 3 多组件 | 队列、worker、缓存、对象存储 | + `architecture.md`、`database.md`、`docs/features/*.md`（按功能的需求讲解与流程）、`observability.md`、`incident-response.md`、`ops-cheatsheet.md` |
 | 4 协作 / 交接 | 多人、长期维护 | + `onboarding.md`、技术栈基线、ADR、`changelog.md` |
 | 5 安全 | 有真实用户或密钥 | + `security-checklist.md` |
 
@@ -17,6 +17,7 @@
 ### 开发
 - [ ] `README.md`：是什么、快速开始、接口/入口、常用命令、目录结构
 - [ ] `docs/README.md`：文档地图 + 写作规范 + 权威来源
+- [ ] `docs/features/<feature>.md`：按功能的需求讲解；先一句话和场景例子，再讲行为和失败，最后讲实现；声明非权威并链接权威规格
 - [ ] `environment.md`：配置项、环境变量、工具与版本
 - [ ] `testing.md`：测试分层、命令、门禁
 - [ ] `onboarding.md`：30 分钟跑通、必读顺序、交接清单
@@ -54,3 +55,5 @@
 6. 技术栈只列框架名词，缺版本、职责、边界或只写了总表。
 7. 把规划、声明但未接入的工具写成已落地；与 manifest/workflow/代码漂移。
 8. 文档为了简短删掉关键事实，或保留大段重复理由。
+9. 功能文档一上来就写表结构、字段、事务和代码名，没有先说“做什么”和场景例子。
+10. 讲解文档没有声明非权威、没链接 spec/design，导致两边说法不一致。

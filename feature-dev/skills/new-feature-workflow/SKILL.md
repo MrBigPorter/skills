@@ -79,6 +79,8 @@ CLAUDE.md 没写清楚时，问一句再定。
 
 写进项目现有规格目录（`openspec/changes/<change>/` 或 `specs/<feature>/`）：需求、非目标、数据流、任务拆分。不装 Spec-Kit，不用 `/speckit-*` 命令。
 
+同时写一篇给人看懂的需求讲解放 `docs/features/<feature>.md`（用 `project-docs` 的 `requirement-explanation.md` 模板）：一句话 → 场景例子 → 行为与失败 → 人话 ↔ 代码名词对照 → 实现细节。它不是权威规格，与 spec/design 互链；spec/design 保留精确术语，但开头提供人话 ↔ 术语/字段对照并链接讲解文档。
+
 必须包含**接口对齐点清单**，之后评审按它逐条核：
 
 | 对齐点 | 写什么 |
@@ -103,6 +105,7 @@ CLAUDE.md 没写清楚时，问一句再定。
 - 对齐点清单逐条核对：一致 / 不一致 + 差异 + 修复方案
 - 专查 mock 蒙混：测试是否绕开真实 DB / HTTP / 迁移，只测自己 mock 的层
 - 文档 ↔ 代码一致：规格里的字段、路由、行为是否落到代码
+- 文档可读性：需求讲解是否先讲人话/例子、后讲实现并链接权威规格；spec/design 是否有人话对照
 - 扫遗漏：有没有需求没有对应测试
 - 输出按 **blocker / major / minor** 分级；blocker 修完才进阶段 5
 
