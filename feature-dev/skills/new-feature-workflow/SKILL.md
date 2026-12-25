@@ -89,7 +89,7 @@ CLAUDE.md 没写清楚时，问一句再定。
 | HTTP | 方法 + 路径 + 请求/响应 JSON 字段与类型 |
 | CLI / 脚本 | 参数名与值格式 |
 | 内部消息 | JSON 结构 / 字段名 |
-| 函数/接口命名 | 一眼看出 CRUD：`Create*` / `Get*` / `List*` / `Update*` / `Delete*`；不存在才创建用 `Create*IfAbsent`；加锁读用 `Get*ForUpdate`。避免 `Ensure*` / `Advance*` / `Insert*` 等需要翻译的名字；改名同步端口、design 与 tasks |
+| 函数/接口命名 | 一眼看出 CRUD 动作 + 操作对象：`Create*` / `Get*` / `List*` / `Update*` / `Delete*`，方法名自带名词（如 `GetCurrentPolicy` / `UpdatePolicy`，不写含糊的 `GetCurrent` / `Update`）；不存在才创建用 `Create*IfAbsent`，加锁读用 `Get*ForUpdate`；一次写多张表/关键字段时写明目标表或字段（如 `CreateVersionAndUpdateHead`）；追加事件用 `Create<Event>`（如 `CreatePolicyAuditEvent`）对齐底层持久化动词；领域动作 `Authorize*` / `Validate*` 保留自然动词，不硬套 CRUD；避免 `Ensure*` / `Advance*` / `Insert*` / `Emit*` / `Set*` 等需要翻译的名字；改名同步端口、design 与 tasks |
 | 需求 → 测试 | 每条需求对应测试用例名（先定名，阶段 3 用） |
 
 需要做需求澄清时用 `superpowers:brainstorming`。**卡点**：用户逐条确认对齐点（尤其 DB 字段）后才进实现。
@@ -107,7 +107,7 @@ CLAUDE.md 没写清楚时，问一句再定。
 - 专查 mock 蒙混：测试是否绕开真实 DB / HTTP / 迁移，只测自己 mock 的层
 - 文档 ↔ 代码一致：规格里的字段、路由、行为是否落到代码
 - 文档可读性：需求讲解是否先讲人话/例子、后讲实现并链接权威规格；spec/design 是否有人话对照
-- 命名可读性：函数/接口名能否一眼看出增删改查与是否加锁（`Create*` / `Get*` / `List*` / `Update*` / `Delete*`、`Create*IfAbsent`、`Get*ForUpdate`），不靠翻译猜动作；改名后端口、design、tasks 是否同步
+- 命名可读性：函数/接口名能否一眼看出增删改查、操作对象、涉及的表/字段与是否加锁（`Create*` / `Get*` / `List*` / `Update*` / `Delete*`、`Create*IfAbsent`、`Get*ForUpdate`、`CreateVersionAndUpdateHead`、`CreatePolicyAuditEvent`）；领域动作是否用自然动词；改名后端口、design、tasks 是否同步
 - 扫遗漏：有没有需求没有对应测试
 - 输出按 **blocker / major / minor** 分级；blocker 修完才进阶段 5
 
@@ -132,6 +132,13 @@ CLAUDE.md 没写清楚时，问一句再定。
 - 从调研到通过的轮次
 
 出现新的通用坑 → 追加到 `references/pitfalls.md`；你决定是否升级成 CLAUDE.md 规则。
+
+**经验沉淀（每个需求必做）**：
+
+1. 把本次可复用的规则写进持久记忆（项目 memory 目录，并在 `MEMORY.md` 加索引），不只留在对话里。
+2. 把跨项目通用经验写进本插件 repo 的 `references/pitfalls.md` 或对应 skill 规则，并同步更新本文的命名/评审对齐点；发版时升级 `feature-dev/.claude-plugin/plugin.json` 的 `version`。
+3. 项目级硬规则同步到项目 `docs/standards/`，权威文档只写一次；改接口/端口时同步 `ports.go`、design 与 tasks。
+4. 在报告里写清已写入的文件与验证结果。
 
 ---
 
