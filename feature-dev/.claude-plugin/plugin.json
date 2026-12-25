@@ -1,7 +1,7 @@
 {
   "name": "feature-dev-skills",
   "description": "新功能/新迭代开发流程：调研（技术栈现状卡）、契约（需求讲解与接口对齐点）、测试先行实现、评审、真实链路验证与复盘",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "MrBigPorter"
   }

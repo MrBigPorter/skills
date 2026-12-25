@@ -89,6 +89,7 @@ CLAUDE.md 没写清楚时，问一句再定。
 | HTTP | 方法 + 路径 + 请求/响应 JSON 字段与类型 |
 | CLI / 脚本 | 参数名与值格式 |
 | 内部消息 | JSON 结构 / 字段名 |
+| 函数/接口命名 | 一眼看出 CRUD：`Create*` / `Get*` / `List*` / `Update*` / `Delete*`；不存在才创建用 `Create*IfAbsent`；加锁读用 `Get*ForUpdate`。避免 `Ensure*` / `Advance*` / `Insert*` 等需要翻译的名字；改名同步端口、design 与 tasks |
 | 需求 → 测试 | 每条需求对应测试用例名（先定名，阶段 3 用） |
 
 需要做需求澄清时用 `superpowers:brainstorming`。**卡点**：用户逐条确认对齐点（尤其 DB 字段）后才进实现。
@@ -106,6 +107,7 @@ CLAUDE.md 没写清楚时，问一句再定。
 - 专查 mock 蒙混：测试是否绕开真实 DB / HTTP / 迁移，只测自己 mock 的层
 - 文档 ↔ 代码一致：规格里的字段、路由、行为是否落到代码
 - 文档可读性：需求讲解是否先讲人话/例子、后讲实现并链接权威规格；spec/design 是否有人话对照
+- 命名可读性：函数/接口名能否一眼看出增删改查与是否加锁（`Create*` / `Get*` / `List*` / `Update*` / `Delete*`、`Create*IfAbsent`、`Get*ForUpdate`），不靠翻译猜动作；改名后端口、design、tasks 是否同步
 - 扫遗漏：有没有需求没有对应测试
 - 输出按 **blocker / major / minor** 分级；blocker 修完才进阶段 5
 
